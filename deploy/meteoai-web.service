@@ -1,0 +1,16 @@
+[Unit]
+Description=MeteoAI - Panel web estático
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/alertas-cordoba/web
+ExecStart=/usr/bin/python3 -m http.server 8083 --bind 127.0.0.1
+Restart=on-failure
+RestartSec=10
+StandardOutput=append:/root/alertas-cordoba/logs/web.log
+StandardError=append:/root/alertas-cordoba/logs/web.log
+
+[Install]
+WantedBy=multi-user.target

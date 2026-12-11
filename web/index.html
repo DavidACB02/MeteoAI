@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeteoAI · Sistema de Alertas Tempranas - Córdoba</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <header class="cabecera">
+        <div class="contenedor cabecera-contenido">
+            <div class="logo">
+                <h1>MeteoAI</h1>
+                <span class="badge">Córdoba</span>
+            </div>
+            <nav>
+                <a href="#mapa">Mapa</a>
+                <a href="#alertas">Alertas</a>
+                <a href="#estadisticas">Estadísticas</a>
+                <a href="#chat" class="boton-cta">Chat IA</a>
+                <a href="admin.html" class="boton-admin">Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <!-- KPIs -->
+        <section id="estadisticas" class="kpis">
+            <div class="tarjeta-kpi" data-nivel="rojo">
+                <div class="punto rojo"></div>
+                <div class="kpi-valor" id="kpi-rojo">0</div>
+                <div class="kpi-etiqueta">Crítico</div>
+            </div>
+            <div class="tarjeta-kpi" data-nivel="naranja">
+                <div class="punto naranja"></div>
+                <div class="kpi-valor" id="kpi-naranja">0</div>
+                <div class="kpi-etiqueta">Elevado</div>
+            </div>
+            <div class="tarjeta-kpi" data-nivel="amarillo">
+                <div class="punto amarillo"></div>
+                <div class="kpi-valor" id="kpi-amarillo">0</div>
+                <div class="kpi-etiqueta">Moderado</div>
+            </div>
+            <div class="tarjeta-kpi" data-nivel="verde">
+                <div class="punto verde"></div>
+                <div class="kpi-valor" id="kpi-verde">75</div>
+                <div class="kpi-etiqueta">Normal</div>
+            </div>
+        </section>
+
+        <!-- Lista de alertas -->
+        <section id="alertas" class="seccion-alertas">
+            <h2>Alertas activas</h2>
+            <div id="lista-alertas" class="lista-alertas">
+                <p class="cargando">Cargando alertas…</p>
+            </div>
+        </section>
+
+        <!-- Gráfico distribución -->
+        <section class="seccion-grafico">
+            <h2>Distribución de niveles</h2>
+            <canvas id="grafico-niveles" width="400" height="200"></canvas>
+        </section>
+    </main>
+
+    <!-- Botón flotante chat IA -->
+    <button id="boton-chat" class="boton-chat-flotante" aria-label="Abrir chat IA">
+        Chat IA
+    </button>
+
+    <!-- Modal chat IA -->
+    <div id="modal-chat" class="modal oculto">
+        <div class="modal-contenido">
+            <div class="modal-cabecera">
+                <h3>Asistente MeteoAI</h3>
+                <button id="cerrar-chat" aria-label="Cerrar">×</button>
+            </div>
+            <div id="mensajes-chat" class="mensajes">
+                <div class="mensaje-bot">
+                    Hola, soy el asistente IA de MeteoAI. Puedes preguntarme por el estado de cualquier municipio de Córdoba.
+                </div>
+            </div>
+            <form id="formulario-chat" class="formulario">
+                <input type="text" id="entrada-chat" placeholder="Pregunta por un municipio…" required>
+                <button type="submit">Enviar</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="pie">
+        <div class="contenedor">
+            <p>
+                <strong>MeteoAI</strong> · Proyecto Intermodular DAM 2025/2026 ·
+                David Alberto Cruz Barranco · CES Lope de Vega
+            </p>
+            <p class="aviso-legal">
+                Este sistema es complementario y NO sustituye a los avisos oficiales.
+                En caso de emergencia real, llame al <strong>112</strong>.
+            </p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

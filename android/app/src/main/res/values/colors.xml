@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ═══════════════════════════════════════════════
+         PALETA OSCURA — igual que la interfaz web
+         Fondo: #060A0F | Superficie: #0D1420
+         ═══════════════════════════════════════════════ -->
+
+    <!-- Fondos principales -->
+    <color name="fondo_oscuro">#060A0F</color>
+    <color name="superficie_oscura">#0D1420</color>
+    <color name="superficie2_oscura">#111C2E</color>
+    <color name="borde_oscuro">#1A2D45</color>
+
+    <!-- Texto -->
+    <color name="texto_primario_oscuro">#CDD8E8</color>
+    <color name="texto_secundario_oscuro">#6B8AAB</color>
+
+    <!-- Acento azul -->
+    <color name="azul_acento">#1E90FF</color>
+    <color name="azul_primario">#1565C0</color>
+    <color name="azul_primario_oscuro">#0D47A1</color>
+
+    <!-- Niveles de alerta (colores oficiales protección civil) -->
+    <color name="verde_alerta">#00E676</color>
+    <color name="amarillo_alerta">#FFCA28</color>
+    <color name="naranja_alerta">#FF7043</color>
+    <color name="rojo_alerta">#F44336</color>
+
+    <!-- Básicos -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Aliases para compatibilidad con código existente -->
+    <color name="fondo_claro">#060A0F</color>
+    <color name="fondo_card">#0D1420</color>
+    <color name="texto_primario">#CDD8E8</color>
+    <color name="texto_secundario">#6B8AAB</color>
+    <color name="gris_claro">#1A2D45</color>
+
+</resources>

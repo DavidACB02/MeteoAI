@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- Actualizar alertas — siempre visible en la barra -->
+    <item
+        android:id="@+id/action_actualizar"
+        android:icon="@drawable/ic_refresh"
+        android:title="@string/action_actualizar"
+        app:showAsAction="ifRoom" />
+
+    <!-- Ver mapa de alertas -->
+    <item
+        android:id="@+id/action_mapa"
+        android:icon="@drawable/ic_map"
+        android:title="@string/action_mapa"
+        app:showAsAction="never" />
+
+    <!-- ══ NUEVOS ══ -->
+
+    <!-- Chat con el asistente IA -->
+    <item
+        android:id="@+id/action_chat"
+        android:title="@string/action_chat"
+        app:showAsAction="never" />
+
+    <!-- Municipios favoritos con alertas automáticas -->
+    <item
+        android:id="@+id/action_favoritos"
+        android:title="@string/action_favoritos"
+        app:showAsAction="never" />
+
+    <!-- ════════════ -->
+
+    <!-- Configuración de la app -->
+    <item
+        android:id="@+id/action_configuracion"
+        android:title="@string/action_configuracion"
+        app:showAsAction="never" />
+
+</menu>

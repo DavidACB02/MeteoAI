@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeteoAI · Panel administrativo</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="modo-admin">
+
+    <!-- Pantalla de login -->
+    <section id="pantalla-login" class="pantalla-login">
+        <div class="caja-login">
+            <h1>MeteoAI <small>Admin</small></h1>
+            <form id="formulario-login">
+                <label>
+                    Usuario o email
+                    <input type="text" id="email-admin" required autocomplete="username">
+                </label>
+                <label>
+                    Contraseña
+                    <input type="password" id="contrasena-admin" required autocomplete="current-password">
+                </label>
+                <button type="submit" class="boton-primario">Iniciar sesión</button>
+                <p id="error-login" class="error oculto"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Panel principal -->
+    <main id="panel-principal" class="oculto">
+        <header class="cabecera-admin">
+            <div class="logo-admin">
+                <h1>MeteoAI</h1>
+                <span class="badge">Córdoba · Admin</span>
+            </div>
+            <div class="info-sesion">
+                <span id="nombre-admin"></span>
+                <button id="boton-cerrar-sesion" class="boton-secundario">Cerrar sesión</button>
+            </div>
+        </header>
+
+        <!-- KPIs grandes -->
+        <section class="kpis-grandes">
+            <div class="kpi-grande" data-nivel="rojo">
+                <span class="punto rojo"></span>
+                <div class="valor" id="kpi-admin-rojo">0</div>
+                <div class="etiqueta">Crítico</div>
+            </div>
+            <div class="kpi-grande" data-nivel="naranja">
+                <span class="punto naranja"></span>
+                <div class="valor" id="kpi-admin-naranja">0</div>
+                <div class="etiqueta">Elevado</div>
+            </div>
+            <div class="kpi-grande" data-nivel="amarillo">
+                <span class="punto amarillo"></span>
+                <div class="valor" id="kpi-admin-amarillo">0</div>
+                <div class="etiqueta">Moderado</div>
+            </div>
+            <div class="kpi-grande" data-nivel="verde">
+                <span class="punto verde"></span>
+                <div class="valor" id="kpi-admin-verde">0</div>
+                <div class="etiqueta">Normal</div>
+            </div>
+        </section>
+
+        <!-- Bloque alertas + estado -->
+        <section class="grid-doble">
+            <div class="bloque">
+                <h2>Alertas activas</h2>
+                <table id="tabla-alertas" class="tabla">
+                    <thead>
+                        <tr>
+                            <th>Nivel</th>
+                            <th>Municipio</th>
+                            <th>Emitida</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpo-tabla-alertas">
+                        <tr><td colspan="4" class="cargando">Cargando…</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="bloque">
+                <h2>Estado del sistema</h2>
+                <dl id="estado-sistema" class="lista-estado">
+                    <dt>Versión</dt><dd id="info-version">—</dd>
+                    <dt>Intervalo de ciclo</dt><dd id="info-intervalo">—</dd>
+                    <dt>Ciclos ejecutados</dt><dd id="info-ciclos">—</dd>
+                    <dt>Municipios OK</dt><dd id="info-ok">—</dd>
+                    <dt>Con error</dt><dd id="info-error">—</dd>
+                    <dt>Alertas creadas (24h)</dt><dd id="info-alertas24h">—</dd>
+                    <dt>Uptime</dt><dd id="info-uptime">—</dd>
+                </dl>
+            </div>
+        </section>
+
+        <!-- Acciones admin -->
+        <section class="acciones-admin">
+            <button id="boton-forzar-ciclo" class="boton-primario">
+                Forzar ciclo manual
+            </button>
+            <button id="boton-ver-logs" class="boton-secundario">
+                Ver logs
+            </button>
+        </section>
+
+        <!-- Logs -->
+        <section id="seccion-logs" class="seccion-logs oculto">
+            <h2>Logs del sistema</h2>
+            <pre id="contenido-logs" class="logs"></pre>
+        </section>
+    </main>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

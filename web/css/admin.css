@@ -1,0 +1,285 @@
+/* =============================================================
+   MeteoAI - Estilos del panel admin
+   ============================================================= */
+
+.modo-admin {
+    background-color: var(--bg);
+}
+
+/* === Pantalla de login === */
+.pantalla-login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, var(--bg) 0%, var(--bg-dark) 100%);
+}
+
+.caja-login {
+    background-color: var(--surface);
+    padding: 3rem;
+    border-radius: var(--radio);
+    border: 1px solid var(--gris);
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.caja-login h1 {
+    color: var(--accent);
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+}
+
+.caja-login h1 small {
+    color: var(--texto-tenue);
+    font-size: 0.5em;
+    display: block;
+    margin-top: 0.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.caja-login form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.caja-login label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--texto-tenue);
+    font-weight: 600;
+}
+
+.caja-login input {
+    background-color: var(--bg);
+    border: 1px solid var(--gris);
+    color: var(--texto);
+    padding: 0.75rem 1rem;
+    border-radius: var(--radio);
+    font: inherit;
+}
+
+.caja-login input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.boton-primario {
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    padding: 0.875rem;
+    border-radius: var(--radio);
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity var(--transicion);
+}
+
+.boton-primario:hover {
+    opacity: 0.9;
+}
+
+.boton-secundario {
+    background-color: transparent;
+    color: var(--texto-tenue);
+    border: 1px solid var(--gris);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radio);
+    font-weight: 600;
+    cursor: pointer;
+    transition: color var(--transicion);
+}
+
+.boton-secundario:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.error {
+    color: var(--rojo);
+    text-align: center;
+    font-size: 0.875rem;
+}
+
+.oculto { display: none !important; }
+
+/* === Cabecera admin === */
+.cabecera-admin {
+    background-color: var(--bg-dark);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--gris);
+}
+
+.logo-admin {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+
+.logo-admin h1 {
+    color: var(--accent);
+    font-size: 1.5rem;
+}
+
+.info-sesion {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+#nombre-admin {
+    color: var(--texto-tenue);
+    font-size: 0.875rem;
+}
+
+/* === KPIs grandes === */
+.kpis-grandes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    padding: 2rem;
+}
+
+.kpi-grande {
+    background-color: var(--surface);
+    border: 2px solid var(--gris);
+    border-radius: var(--radio);
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+}
+
+.kpi-grande .punto {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+}
+
+.kpi-grande[data-nivel="rojo"] { border-color: var(--rojo); }
+.kpi-grande[data-nivel="naranja"] { border-color: var(--naranja); }
+.kpi-grande[data-nivel="amarillo"] { border-color: var(--amarillo); }
+.kpi-grande[data-nivel="verde"] { border-color: var(--verde); }
+
+.kpi-grande .valor {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.kpi-grande[data-nivel="rojo"] .valor { color: var(--rojo); }
+.kpi-grande[data-nivel="naranja"] .valor { color: var(--naranja); }
+.kpi-grande[data-nivel="amarillo"] .valor { color: var(--amarillo); }
+.kpi-grande[data-nivel="verde"] .valor { color: var(--verde); }
+
+.kpi-grande .etiqueta {
+    color: var(--texto-tenue);
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+}
+
+/* === Grid doble === */
+.grid-doble {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1rem;
+    padding: 0 2rem;
+}
+
+.bloque {
+    background-color: var(--surface);
+    border-radius: var(--radio);
+    padding: 1.5rem;
+    border: 1px solid var(--gris);
+}
+
+.bloque h2 {
+    color: var(--accent);
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+}
+
+/* === Tabla === */
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabla thead th {
+    color: var(--texto-tenue);
+    text-align: left;
+    padding: 0.5rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-bottom: 1px solid var(--gris);
+}
+
+.tabla tbody td {
+    padding: 0.75rem 0.5rem;
+    border-bottom: 1px solid var(--gris);
+}
+
+.tabla tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* === Lista estado === */
+.lista-estado {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem 1rem;
+}
+
+.lista-estado dt {
+    color: var(--texto-tenue);
+    font-size: 0.875rem;
+}
+
+.lista-estado dd {
+    color: var(--accent);
+    font-weight: 700;
+    text-align: right;
+}
+
+/* === Acciones admin === */
+.acciones-admin {
+    display: flex;
+    gap: 1rem;
+    padding: 2rem;
+}
+
+/* === Logs === */
+.seccion-logs {
+    padding: 0 2rem 2rem;
+}
+
+.logs {
+    background-color: var(--bg);
+    border: 1px solid var(--gris);
+    border-radius: var(--radio);
+    padding: 1rem;
+    color: var(--verde);
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.875rem;
+    max-height: 500px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+}
+
+@media (max-width: 720px) {
+    .kpis-grandes { grid-template-columns: repeat(2, 1fr); }
+    .grid-doble { grid-template-columns: 1fr; }
+}

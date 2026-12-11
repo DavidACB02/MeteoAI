@@ -1,0 +1,70 @@
+# === Java / Maven ===
+target/
+*.class
+*.jar
+*.war
+*.ear
+.mvn/
+mvnw
+mvnw.cmd
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# === Android / Kotlin ===
+*.apk
+*.aab
+*.aar
+*.ap_
+.gradle/
+build/
+local.properties
+.cxx/
+captures/
+.externalNativeBuild/
+release/
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+venv_alertas/
+env/
+ENV/
+.env
+*.egg-info/
+dist/
+*.pkl
+
+# === Sistema ===
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp
+*.swo
+*~
+
+# === Logs y datos sensibles ===
+logs/
+*.log
+firebase-service-account.json
+secrets.env
+.env.local
+.env.production
+
+# === IDE ===
+.idea/
+.eclipse/
+.settings/
+.project
+.classpath
+.factorypath
+
+# === Backups ===
+*.bak
+*.backup
+backup/

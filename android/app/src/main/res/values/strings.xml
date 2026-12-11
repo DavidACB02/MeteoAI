@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">MeteoAI Córdoba</string>
+
+    <!-- General -->
+    <string name="aceptar">Aceptar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="guardar">Guardar</string>
+    <string name="cargando">Cargando…</string>
+    <string name="error_conexion">Error de conexión</string>
+    <string name="reintentar">Reintentar</string>
+
+    <!-- Login -->
+    <string name="email">Email</string>
+    <string name="contrasena">Contraseña</string>
+    <string name="iniciar_sesion">Iniciar sesión</string>
+    <string name="registrarse">Registrarse</string>
+    <string name="no_tienes_cuenta">¿No tienes cuenta?</string>
+    <string name="ya_tienes_cuenta">¿Ya tienes cuenta?</string>
+
+    <!-- Registro -->
+    <string name="nombre">Nombre</string>
+    <string name="apellidos">Apellidos</string>
+    <string name="telefono">Teléfono</string>
+    <string name="municipio">Municipio</string>
+    <string name="crear_cuenta">Crear cuenta</string>
+
+    <!-- Alertas -->
+    <string name="alertas_activas">Alertas activas</string>
+    <string name="sin_alertas">No hay alertas activas</string>
+    <string name="zona_segura">La provincia de Córdoba está segura</string>
+    <string name="ver_mapa">Ver en mapa</string>
+    <string name="recomendaciones">Recomendaciones</string>
+
+    <!-- Niveles -->
+    <string name="nivel_verde">SIN RIESGO</string>
+    <string name="nivel_amarillo">RIESGO MODERADO</string>
+    <string name="nivel_naranja">RIESGO ALTO</string>
+    <string name="nivel_rojo">RIESGO EXTREMO</string>
+
+    <!-- Menú -->
+    <string name="action_mapa">Mapa</string>
+    <string name="action_configuracion">Configuración</string>
+    <string name="action_actualizar">Actualizar</string>
+    <string name="action_chat">Chat IA</string>
+    <string name="action_favoritos">Favoritos</string>
+
+    <!-- Configuración -->
+    <string name="notificaciones">Notificaciones</string>
+    <string name="ubicacion">Ubicación</string>
+    <string name="acerca_de">Acerca de</string>
+    <string name="cerrar_sesion">Cerrar sesión</string>
+    <string name="version">Versión 1.0.0</string>
+
+    <!-- ══ CHAT IA (NUEVAS) ══ -->
+    <string name="chat_titulo">🤖 Asistente IA Córdoba</string>
+    <string name="chat_hint">Pregunta por un municipio…</string>
+    <string name="chat_bienvenida">Hola, soy el asistente de alertas de inundaciones de Córdoba.\n\nPregúntame por cualquier municipio:\n  • ¿Hay riesgo en Palma del Río?\n  • ¿Cómo está Montoro?\n  • Nivel de riesgo en Posadas</string>
+    <string name="chat_error_login">Inicia sesión para usar el chat</string>
+    <string name="chat_error_conexion">Error al conectar con el servidor. Comprueba tu conexión.</string>
+    <string name="chat_enviar">Enviar mensaje</string>
+
+    <!-- ══ FAVORITOS (NUEVAS) ══ -->
+    <string name="favoritos_titulo">⭐ Municipios Favoritos</string>
+    <string name="favoritos_vacio">No tienes municipios favoritos aún.\nAñade uno con el selector de arriba.</string>
+    <string name="favoritos_agregar">+ AÑADIR</string>
+    <string name="favoritos_eliminar">Eliminar favorito</string>
+    <string name="favoritos_confirmar_eliminar">¿Eliminar %1$s de tus favoritos?</string>
+    <string name="favoritos_eliminado">Eliminado de favoritos</string>
+    <string name="favoritos_error_login">Inicia sesión para ver tus favoritos</string>
+    <string name="favoritos_selecciona">Selecciona un municipio</string>
+    <string name="favoritos_ya_existe">%1$s ya está en tus favoritos</string>
+    <string name="favoritos_añadido">✅ %1$s añadido a favoritos</string>
+    <string name="notificaciones_favorito">Notificaciones</string>
+
+    <!-- Google Maps -->
+    <string name="google_maps_key">TU_API_KEY_GOOGLE_MAPS</string>
+
+</resources>

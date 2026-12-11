@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:layout_marginBottom="8dp">
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/card_mensaje"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:layout_marginStart="64dp"
+        app:cardBackgroundColor="#1E90FF"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="2dp">
+
+        <TextView
+            android:id="@+id/tv_contenido_mensaje"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#FF000000"
+            android:textSize="14sp"
+            android:padding="12dp"
+            android:maxWidth="260dp"
+            android:lineSpacingMultiplier="1.35" />
+
+    </androidx.cardview.widget.CardView>
+
+    <!--
+        Este TextView vacío es necesario para que MensajeChatAdapter
+        no falle al buscar R.id.tv_nivel_mensaje en este layout.
+        El adapter lo oculta automáticamente (visibility="gone").
+    -->
+    <TextView
+        android:id="@+id/tv_nivel_mensaje"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+
+</LinearLayout>

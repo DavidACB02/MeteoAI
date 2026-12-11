@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tema principal oscuro (igual que la web METEOAI) -->
+    <style name="Theme.AlertasCordoba" parent="Theme.Material3.Dark.NoActionBar">
+
+        <!-- Colores primarios -->
+        <item name="colorPrimary">#1E90FF</item>
+        <item name="colorPrimaryDark">#060A0F</item>
+        <item name="colorAccent">#FFCA28</item>
+        <item name="colorPrimaryVariant">#0D47A1</item>
+
+        <!-- Barras del sistema -->
+        <item name="android:statusBarColor">#0D1420</item>
+        <item name="android:navigationBarColor">#0D1420</item>
+
+        <!-- Fondo de ventana -->
+        <item name="android:windowBackground">@color/fondo_oscuro</item>
+
+        <!-- Superficies Material3 -->
+        <item name="colorSurface">@color/superficie_oscura</item>
+        <item name="colorOnSurface">@color/texto_primario_oscuro</item>
+        <item name="colorSurfaceVariant">@color/superficie2_oscura</item>
+        <item name="colorOnSurfaceVariant">@color/texto_secundario_oscuro</item>
+
+        <!-- Texto -->
+        <item name="android:textColorPrimary">@color/texto_primario_oscuro</item>
+        <item name="android:textColorSecondary">@color/texto_secundario_oscuro</item>
+
+        <!-- Outlines y bordes -->
+        <item name="colorOutline">@color/borde_oscuro</item>
+
+    </style>
+
+    <!-- Tema para el Splash Screen -->
+    <style name="Theme.AlertasCordoba.Splash" parent="Theme.AlertasCordoba">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+
+</resources>

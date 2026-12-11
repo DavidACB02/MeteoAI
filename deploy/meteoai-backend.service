@@ -1,0 +1,21 @@
+[Unit]
+Description=MeteoAI - Backend Spring Boot (Java 17)
+Documentation=https://github.com/DavidAlbertoCruz/meteoai-cordoba
+After=network.target mysql.service
+Requires=mysql.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/alertas-cordoba/backend
+EnvironmentFile=/etc/meteoai/secrets.env
+ExecStart=/usr/bin/java -Xmx1g -jar target/meteoai-backend-1.0.jar
+Restart=on-failure
+RestartSec=10
+TimeoutStartSec=120
+StandardOutput=append:/root/alertas-cordoba/logs/backend.log
+StandardError=append:/root/alertas-cordoba/logs/backend.log
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

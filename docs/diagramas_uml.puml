@@ -1,0 +1,493 @@
+@startuml
+' ============================================================================
+' Diagrama de Casos de Uso - Sistema de Alertas de Inundaciones
+' ============================================================================
+
+!theme plain
+skinparam packageStyle rectangle
+
+title Casos de Uso - Sistema de Alertas de Inundaciones Córdoba
+
+left to right direction
+
+actor "Usuario Ciudadano" as Usuario
+actor "Administrador" as Admin
+actor "Sistema IA" as IA
+actor "AEMET" as AEMET
+actor "SAIH" as SAIH
+
+rectangle "Sistema de Alertas" {
+    ' Casos de uso de Usuario
+    usecase (Registrarse) as UC1
+    usecase (Iniciar Sesión) as UC2
+    usecase (Ver Alertas Activas) as UC3
+    usecase (Ver Detalle de Alerta) as UC4
+    usecase (Confirmar Lectura) as UC5
+    usecase (Ver Mapa de Zonas) as UC6
+    usecase (Configurar Notificaciones) as UC7
+    usecase (Actualizar Perfil) as UC8
+    usecase (Compartir Ubicación) as UC9
+    usecase (Ver Historial) as UC10
+    
+    ' Casos de uso de Administrador
+    usecase (Gestionar Usuarios) as UC11
+    usecase (Ver Estadísticas) as UC12
+    usecase (Configurar Sistema) as UC13
+    
+    ' Casos de uso del Sistema
+    usecase (Generar Predicción) as UC14
+    usecase (Crear Alerta Automática) as UC15
+    usecase (Enviar Notificaciones) as UC16
+    usecase (Obtener Datos Meteorológicos) as UC17
+    usecase (Obtener Datos Hidrológicos) as UC18
+    usecase (Actualizar Modelo IA) as UC19
+}
+
+' Relaciones Usuario
+Usuario --> UC1
+Usuario --> UC2
+Usuario --> UC3
+Usuario --> UC4
+Usuario --> UC5
+Usuario --> UC6
+Usuario --> UC7
+Usuario --> UC8
+Usuario --> UC9
+Usuario --> UC10
+
+' Relaciones Administrador
+Admin --> UC11
+Admin --> UC12
+Admin --> UC13
+
+' Relaciones Sistema IA
+IA --> UC14
+IA --> UC15
+IA --> UC16
+IA --> UC19
+
+' Relaciones APIs Externas
+AEMET --> UC17
+SAIH --> UC18
+
+' Extensiones e inclusiones
+UC3 ..> UC4 : <<extend>>
+UC15 ..> UC14 : <<include>>
+UC15 ..> UC16 : <<include>>
+UC14 ..> UC17 : <<include>>
+UC14 ..> UC18 : <<include>>
+
+note right of Usuario
+  Usuario final de la aplicación móvil.
+  Puede configurar alertas personalizadas
+  según su ubicación en Córdoba.
+end note
+
+note right of IA
+  Sistema automático que ejecuta
+  predicciones cada 30 minutos
+  usando Random Forest.
+end note
+
+@enduml
+
+
+@startuml
+' ============================================================================
+' Diagrama de Clases - Modelo de Dominio Principal
+' ============================================================================
+
+!theme plain
+
+title Diagrama de Clases - Sistema de Alertas
+
+package "Modelo de Dominio" {
+    
+    class Usuario {
+        - idUsuario: Long
+        - nombre: String
+        - apellidos: String
+        - email: String
+        - telefono: String
+        - contrasenaHash: String
+        - latitud: BigDecimal
+        - longitud: BigDecimal
+        - municipio: String
+        - tokenFcm: String
+        - notificacionesActivas: Boolean
+        - ubicacionCompartida: Boolean
+        - activo: Boolean
+        - fechaRegistro: LocalDateTime
+        - ultimoAcceso: LocalDateTime
+        --
+        + getNombreCompleto(): String
+        + tieneUbicacionValida(): Boolean
+        + puedeRecibirNotificaciones(): Boolean
+    }
+    
+    class Alerta {
+        - idAlerta: Long
+        - tipoAlerta: TipoAlerta
+        - nivelRiesgo: NivelRiesgo
+        - titulo: String
+        - mensaje: String
+        - recomendaciones: String
+        - fechaEmision: LocalDateTime
+        - fechaInicioValidez: LocalDateTime
+        - fechaFinValidez: LocalDateTime
+        - activa: Boolean
+        - usuariosNotificados: Integer
+        - confirmacionesLectura: Integer
+        --
+        + estaVigente(): Boolean
+        + calcularHorasRestantes(): Long
+        + obtenerCodigoColor(): String
+    }
+    
+    class ZonaRiesgo {
+        - idZona: Integer
+        - nombreZona: String
+        - municipio: String
+        - tipoZona: TipoZona
+        - geometriaGeojson: String
+        - latitudCentro: BigDecimal
+        - longitudCentro: BigDecimal
+        - altitudMedia: BigDecimal
+        - pendienteMedia: BigDecimal
+        - superficieKm2: BigDecimal
+        - poblacionEstimada: Integer
+        - nivelRiesgoBase: NivelRiesgoBase
+        - cuencaHidrografica: String
+        - activa: Boolean
+        --
+        + calcularDensidadPoblacion(): Double
+        + estaEnRiesgo(): Boolean
+    }
+    
+    class Prediccion {
+        - idPrediccion: Long
+        - fechaPrediccion: LocalDateTime
+        - nivelRiesgo: NivelRiesgo
+        - probabilidad: BigDecimal
+        - confianza: BigDecimal
+        - precipitacionEsperada: BigDecimal
+        - caudalEsperado: BigDecimal
+        - alertaGenerada: Boolean
+        --
+        + esConfiable(): Boolean
+        + requiereAlerta(): Boolean
+    }
+    
+    class DatosMeteorologicos {
+        - idDato: Long
+        - fechaHora: LocalDateTime
+        - temperatura: BigDecimal
+        - humedad: BigDecimal
+        - precipitacionMm: BigDecimal
+        - precipitacionAcumulada24h: BigDecimal
+        - intensidadLluvia: BigDecimal
+        - presionAtmosferica: BigDecimal
+        - velocidadViento: BigDecimal
+        - direccionViento: Integer
+        --
+        + hayPrecipitacionSignificativa(): Boolean
+        + lluviaIntensa(): Boolean
+    }
+    
+    class DatosHidrologicos {
+        - idHidro: Long
+        - fechaHora: LocalDateTime
+        - caudalM3s: BigDecimal
+        - nivelAguaM: BigDecimal
+        - volumenEmbalseHm3: BigDecimal
+        - porcentajeLlenado: BigDecimal
+        - tendencia: TendenciaHidrologica
+        --
+        + estaEnAlerta(): Boolean
+        + estaEnDesbordamiento(): Boolean
+    }
+    
+    enum NivelRiesgo {
+        VERDE
+        AMARILLO
+        NARANJA
+        ROJO
+        --
+        + obtenerNombre(): String
+        + obtenerColor(): String
+    }
+    
+    enum TipoAlerta {
+        PREVENTIVA
+        ACTIVA
+        CRITICA
+    }
+    
+    enum TipoZona {
+        URBANA
+        RURAL
+        RIBERA
+        EMBALSE
+    }
+}
+
+' Relaciones
+Usuario "1" --> "*" Alerta : recibe
+Alerta "*" --> "1" ZonaRiesgo : afecta
+Prediccion "*" --> "1" ZonaRiesgo : predice
+Prediccion "1" --> "0..1" Alerta : genera
+DatosMeteorologicos "*" --> "1" ZonaRiesgo : registra
+DatosHidrologicos "*" --> "1" ZonaRiesgo : registra
+
+@enduml
+
+
+@startuml
+' ============================================================================
+' Diagrama de Secuencia - Generación de Alerta
+' ============================================================================
+
+!theme plain
+
+title Secuencia: Generación Automática de Alerta
+
+actor "Scheduler" as Scheduler
+participant "ServicioPrediccion" as SP
+participant "ServicioIntegracionAEMET" as AEMET
+participant "ServicioIntegracionSAIH" as SAIH
+participant "ModeloIA" as IA
+participant "ServicioAlerta" as SA
+participant "ServicioNotificaciones" as SN
+database "MySQL" as DB
+participant "Firebase FCM" as FCM
+
+autonumber
+
+activate Scheduler
+Scheduler -> SP : generarPrediccionesAutomaticas()
+activate SP
+
+SP -> AEMET : obtenerDatosRecientes()
+activate AEMET
+AEMET -> DB : consultar estaciones
+AEMET -> AEMET : llamar API AEMET
+AEMET --> SP : DatosMeteorologicosDTO
+deactivate AEMET
+
+SP -> SAIH : obtenerDatosRecientes()
+activate SAIH
+SAIH -> DB : consultar estaciones aforo
+SAIH -> SAIH : llamar API SAIH
+SAIH --> SP : DatosHidrologicosDTO
+deactivate SAIH
+
+SP -> DB : obtenerZonasRiesgo()
+activate DB
+DB --> SP : List<ZonaRiesgo>
+deactivate DB
+
+loop para cada zona
+    SP -> SP : recopilarDatosEntrada()
+    
+    SP -> IA : predecir(datos)
+    activate IA
+    IA -> IA : ejecutar Random Forest
+    IA --> SP : Prediccion(nivel, probabilidad, confianza)
+    deactivate IA
+    
+    SP -> DB : guardar(prediccion)
+    
+    alt nivel != VERDE
+        SP -> SA : generarAlertaDesdePrediccion(prediccion)
+        activate SA
+        
+        SA -> SA : construirAlerta()
+        SA -> DB : guardar(alerta)
+        
+        SA -> DB : buscarUsuariosCercanos(zona, radio)
+        activate DB
+        DB --> SA : List<Usuario>
+        deactivate DB
+        
+        SA -> SN : notificarUsuariosAfectados(alerta, usuarios)
+        activate SN
+        
+        loop para cada usuario
+            SN -> SN : construirMensajeFCM()
+            SN -> FCM : send(mensaje)
+            activate FCM
+            FCM --> SN : resultado
+            deactivate FCM
+            
+            SN -> DB : registrarNotificacion()
+        end
+        
+        SN --> SA : cantidadEnviada
+        deactivate SN
+        
+        SA --> SP : alerta creada
+        deactivate SA
+    end
+end
+
+SP --> Scheduler : predicciones generadas
+deactivate SP
+deactivate Scheduler
+
+note right of IA
+  El modelo Random Forest
+  procesa 17 características
+  y retorna nivel de riesgo
+  en escala 0-3
+end note
+
+note right of FCM
+  Firebase Cloud Messaging
+  envía notificaciones push
+  a dispositivos Android
+end note
+
+@enduml
+
+
+@startuml
+' ============================================================================
+' Diagrama de Componentes - Arquitectura del Sistema
+' ============================================================================
+
+!theme plain
+
+title Arquitectura de Componentes
+
+package "Aplicación Android" {
+    component [UI - Activities] as UI
+    component [ViewModels] as VM
+    component [Repositorios] as RepoAndroid
+    component [Room Database] as Room
+    component [Retrofit Client] as Retrofit
+    component [Google Maps] as Maps
+    component [Firebase FCM] as FCMClient
+}
+
+package "Backend Spring Boot" {
+    component [Controladores REST] as Controllers
+    component [Servicios de Negocio] as Services
+    component [Repositorios JPA] as RepoJPA
+    component [Spring Security + JWT] as Security
+    component [Integracion APIs] as Integration
+    component [Motor IA Python] as IA
+}
+
+package "Infraestructura" {
+    database "MySQL" as MySQL
+    cloud "Firebase Cloud Messaging" as FCM
+    cloud "API AEMET" as AEMET
+    cloud "API SAIH" as SAIH
+}
+
+' Relaciones Android
+UI --> VM : observa LiveData
+VM --> RepoAndroid : solicita datos
+RepoAndroid --> Retrofit : llamadas HTTP
+RepoAndroid --> Room : caché local
+UI --> Maps : muestra mapa
+FCMClient --> UI : notificaciones
+
+' Relaciones Backend
+Controllers --> Services : invoca
+Services --> RepoJPA : persistencia
+Services --> Integration : obtiene datos
+Services --> IA : predicciones
+Controllers --> Security : valida JWT
+
+' Relaciones Infraestructura
+Retrofit --> Controllers : HTTPS/JSON
+RepoJPA --> MySQL : JDBC
+Integration --> AEMET : HTTP
+Integration --> SAIH : HTTP
+Services --> FCM : envía push
+IA --> MySQL : lee datos históricos
+
+note right of IA
+  Modelo Random Forest
+  entrenado con Scikit-learn
+  exportado como .pkl
+end note
+
+note right of Security
+  JWT con tokens de 24h
+  BCrypt para contraseñas
+  HTTPS obligatorio
+end note
+
+@enduml
+
+
+@startuml
+' ============================================================================
+' Diagrama de Despliegue - Infraestructura
+' ============================================================================
+
+!theme plain
+
+title Diagrama de Despliegue
+
+node "Servidor de Aplicación" {
+    artifact "alertas-backend.jar" as JAR
+    component "Spring Boot" as SpringBoot
+    component "Modelo IA (.pkl)" as ModeloIA
+}
+
+node "Servidor de Base de Datos" {
+    database "MySQL 8.0" as DB {
+        storage "sistema_alertas_cordoba"
+    }
+}
+
+node "Dispositivos Móviles" {
+    artifact "alertas-cordoba.apk" as APK
+    component "Android App" as AndroidApp
+}
+
+cloud "Servicios Externos" {
+    component "Firebase" as Firebase
+    component "Google Maps" as GoogleMaps
+    component "AEMET API" as AEMETCloud
+    component "SAIH API" as SAIHCloud
+}
+
+node "Servidor Nginx" as Nginx {
+    component "Reverse Proxy" as Proxy
+    component "SSL/TLS" as SSL
+}
+
+' Conexiones
+AndroidApp --> Proxy : HTTPS
+Proxy --> SpringBoot : HTTP
+SpringBoot --> DB : JDBC/3306
+SpringBoot --> Firebase : HTTPS/FCM
+SpringBoot --> AEMETCloud : HTTPS/REST
+SpringBoot --> SAIHCloud : HTTPS/REST
+AndroidApp --> GoogleMaps : HTTPS/API
+AndroidApp <-- Firebase : Push Notifications
+
+note right of Nginx
+  Puerto 443 (HTTPS)
+  Certificado SSL/TLS
+  Rate limiting
+  Caché de recursos
+end note
+
+note right of DB
+  Puerto 3306
+  Backup diario
+  Replicación
+end note
+
+note bottom of AndroidApp
+  Mínimo Android 7.0 (API 24)
+  Recomendado Android 14 (API 34)
+  Caché offline con Room
+end note
+
+@enduml

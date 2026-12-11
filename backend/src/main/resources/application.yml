@@ -1,0 +1,177 @@
+# ============================================================================
+# SISTEMA DE ALERTAS TEMPRANAS DE INUNDACIONES - CÓRDOBA
+# Configuración de Aplicación Spring Boot
+# ============================================================================
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+  error:
+    include-message: always
+    include-stacktrace: never
+
+spring:
+  application:
+    name: alertas-inundaciones-cordoba
+  
+  # Configuración de Base de Datos
+  datasource:
+    url: jdbc:mysql://localhost:3306/alertas_cordoba?useSSL=false&serverTimezone=Europe/Madrid&allowPublicKeyRetrieval=true
+    username: usuario_alertas
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  
+  # Configuración JPA/Hibernate
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+        use_sql_comments: true
+        jdbc:
+          time_zone: Europe/Madrid
+  
+  # Configuración de Jackson
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+    time-zone: Europe/Madrid
+    date-format: yyyy-MM-dd'T'HH:mm:ss
+
+# Configuración de Logging
+logging:
+  level:
+    root: INFO
+    es.cordoba.alertas: DEBUG
+    org.springframework.web: INFO
+    org.hibernate: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/alertas-cordoba.log
+    max-size: 10MB
+    max-history: 30
+
+# Configuración de Seguridad JWT
+seguridad:
+  jwt:
+    clave-secreta: ${JWT_SECRET}
+    tiempo-expiracion-ms: 86400000  # 24 horas
+    prefijo-token: Bearer 
+    cabecera-autorizacion: Authorization
+
+# Configuración de Firebase Cloud Messaging
+firebase:
+  credenciales-json: ${FIREBASE_CREDENTIALS:/etc/alertas/firebase-adminsdk.json}
+  proyecto-id: alertas-cordoba-app
+
+# Configuración de APIs Externas
+apis:
+  # API AEMET
+  aemet:
+    url-base: https://opendata.aemet.es/opendata/api
+    clave-api: ${AEMET_API_KEY}
+    frecuencia-consulta-minutos: 60
+    provincias-codigos: 14  # Código de Córdoba
+    timeout-segundos: 30
+  
+  # API SAIH Guadalquivir
+  saih:
+    url-base: https://www.chguadalquivir.es/saih/
+    frecuencia-consulta-minutos: 30
+    estaciones-aforo:
+      - A001  # Córdoba
+      - A002  # Palma del Río
+      - A003  # Montoro
+      - A004  # Posadas
+      - E001  # Guadalmellato
+      - E002  # San Rafael de Navallana
+    timeout-segundos: 30
+
+# Configuración del Modelo de IA
+modelo-ia:
+  ruta-modelo: /etc/alertas/modelo/modelo_riesgo_inundacion.pkl
+  ruta-scaler: /etc/alertas/modelo/scaler.pkl
+  ruta-metadata: /etc/alertas/modelo/metadata.json
+  version: 1.0.3
+  umbral-confianza-minima: 0.70
+  horizonte-prediccion-horas: 72
+
+# Configuración de Alertas
+alertas:
+  umbral-riesgo-amarillo: 0.40
+  umbral-riesgo-naranja: 0.65
+  umbral-riesgo-rojo: 0.85
+  intervalo-actualizacion-minutos: 30
+  radio-notificacion-km: 5
+  horas-validez-alerta:
+    preventiva: 48
+    activa: 24
+    critica: 12
+  notificaciones-nocturnas-habilitadas: false
+  hora-inicio-nocturna: 23
+  hora-fin-nocturna: 7
+
+# Configuración de Zonas Geográficas
+geografia:
+  limites-cordoba:
+    latitud-minima: 37.0
+    latitud-maxima: 38.7
+    longitud-minima: -5.6
+    longitud-maxima: -4.0
+  radio-busqueda-default-km: 10
+
+# Configuración de Cache
+cache:
+  predicciones-ttl-minutos: 30
+  datos-meteo-ttl-minutos: 60
+  datos-hidro-ttl-minutos: 30
+  zonas-ttl-minutos: 1440  # 24 horas
+
+# Configuración de Documentación API (Swagger)
+springdoc:
+  api-docs:
+    path: /documentacion/api-docs
+  swagger-ui:
+    path: /documentacion/swagger-ui.html
+    operationsSorter: method
+    tagsSorter: alpha
+  show-actuator: true
+
+# Configuración de Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+      base-path: /gestion
+  endpoint:
+    health:
+      show-details: when-authorized
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+# Información de la Aplicación
+info:
+  app:
+    name: Sistema de Alertas de Inundaciones - Córdoba
+    description: Sistema inteligente de alertas tempranas ante riesgos de inundación
+    version: 1.0.3
+    provincia: Córdoba, España
+    contacto:
+      email: soporte@alertascordoba.es
+      telefono: +34 957 XXX XXX

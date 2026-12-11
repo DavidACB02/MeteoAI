@@ -1,0 +1,20 @@
+[Unit]
+Description=MeteoAI - Motor IA y servicio público (Flask + scikit-learn)
+Documentation=https://github.com/DavidAlbertoCruz/meteoai-cordoba
+After=network.target mysql.service meteoai-backend.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/alertas-cordoba/python
+EnvironmentFile=/etc/meteoai/secrets.env
+Environment="PYTHONUNBUFFERED=1"
+ExecStart=/root/alertas-cordoba/python/venv_alertas/bin/python3 /root/alertas-cordoba/python/sistema_alertas_v6.py
+Restart=on-failure
+RestartSec=10
+TimeoutStartSec=60
+StandardOutput=append:/root/alertas-cordoba/logs/sistema_alertas_v6.log
+StandardError=append:/root/alertas-cordoba/logs/sistema_alertas_v6.log
+
+[Install]
+WantedBy=multi-user.target

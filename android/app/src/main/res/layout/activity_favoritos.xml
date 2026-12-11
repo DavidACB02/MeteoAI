@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo_oscuro">
+
+    <!-- Barra superior -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/superficie_oscura"
+        app:elevation="4dp">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar_favoritos"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/superficie_oscura"
+            app:titleTextColor="@color/amarillo_alerta" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- Contenido principal -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <!-- Panel para agregar favorito -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:background="@color/superficie_oscura"
+            android:padding="12dp"
+            android:gravity="center_vertical">
+
+            <Spinner
+                android:id="@+id/spinner_municipios"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:backgroundTint="@color/borde_oscuro"
+                android:spinnerMode="dropdown" />
+
+            <Button
+                android:id="@+id/btn_agregar_favorito"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="+ AÑADIR"
+                android:backgroundTint="@color/amarillo_alerta"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:layout_marginStart="8dp" />
+
+        </LinearLayout>
+
+        <!-- Separador -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/borde_oscuro" />
+
+        <!-- Indicador de carga -->
+        <ProgressBar
+            android:id="@+id/progress_favoritos"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:indeterminateTint="@color/azul_acento"
+            android:visibility="gone" />
+
+        <!-- Mensaje cuando no hay favoritos -->
+        <TextView
+            android:id="@+id/tv_vacio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="No tienes municipios favoritos aún.\nAñade uno con el selector de arriba."
+            android:textColor="@color/texto_secundario_oscuro"
+            android:textAlignment="center"
+            android:textSize="15sp"
+            android:padding="40dp"
+            android:lineSpacingMultiplier="1.4"
+            android:visibility="gone" />
+
+        <!-- Lista de favoritos -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_favoritos"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:padding="8dp"
+            android:clipToPadding="false"
+            android:scrollbars="vertical" />
+
+    </LinearLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

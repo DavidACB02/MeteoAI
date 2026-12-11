@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="8dp"
+    android:layout_marginBottom="8dp"
+    app:cardBackgroundColor="#0D1420"
+    app:cardCornerRadius="10dp"
+    app:cardElevation="0dp"
+    app:strokeColor="#1A2D45"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <!-- Barra lateral de color según nivel -->
+        <View
+            android:id="@+id/barraNivel"
+            android:layout_width="5dp"
+            android:layout_height="match_parent"
+            android:minHeight="80dp"
+            tools:background="@color/rojo_alerta" />
+
+        <!-- Contenido principal -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <!-- Fila superior: badge nivel + distancia -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/textoNivel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textStyle="bold"
+                    android:textSize="10sp"
+                    android:textColor="#000000"
+                    android:background="@drawable/bg_nivel"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="3dp"
+                    android:letterSpacing="0.06"
+                    tools:text="RIESGO MODERADO" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/textoDistancia"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="11sp"
+                    android:textColor="#6B8AAB"
+                    android:fontFamily="monospace"
+                    tools:text="2.5 km" />
+
+            </LinearLayout>
+
+            <!-- Título de la alerta -->
+            <TextView
+                android:id="@+id/textoTitulo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textColor="#CDD8E8"
+                android:maxLines="2"
+                android:ellipsize="end"
+                tools:text="RIESGO MODERADO — Palma del Río" />
+
+            <!-- Municipio -->
+            <TextView
+                android:id="@+id/textoMunicipio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textSize="13sp"
+                android:textColor="#6B8AAB"
+                tools:text="Palma del Río" />
+
+            <!-- Fecha -->
+            <TextView
+                android:id="@+id/textoFecha"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textSize="11sp"
+                android:textColor="#6B8AAB"
+                android:fontFamily="monospace"
+                tools:text="13/02/2026 10:30" />
+
+        </LinearLayout>
+
+        <!-- Flecha derecha -->
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginEnd="12dp"
+            android:src="@drawable/ic_arrow_right"
+            android:tint="#1A2D45"
+            android:contentDescription="Ver detalle" />
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>
